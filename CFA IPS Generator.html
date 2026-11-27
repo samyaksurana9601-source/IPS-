@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IPS Generator</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eaf0f4;--card:#fff;--ink:#0f2a43;--mute:#566a7d;--line:#d3dde5;--acc:#0b6e5f;--accbg:#dff1ed;--mid:#9a6a00;--bad:#b3341f;--ok:#0b6e5f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141d;--card:#13212e;--ink:#e6edf3;--mute:#93a6b8;--line:#263747;--acc:#4fc3ad;--accbg:#12332f;--mid:#e0a93b;--bad:#ff8b74;--ok:#4fc3ad;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b141d;--card:#13212e;--ink:#e6edf3;--mute:#93a6b8;--line:#263747;--acc:#4fc3ad;--accbg:#12332f;--mid:#e0a93b;--bad:#ff8b74;--ok:#4fc3ad;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:1200px;margin:0 auto;padding:18px 16px 4px}
+h1{margin:0;font-size:24px;letter-spacing:-.01em}header p{margin:2px 0 0;color:var(--mute)}
+.wrap{display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:18px;max-width:1200px;margin:0 auto;padding:12px 16px 32px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:6px 14px 14px}
+legend{font-weight:700;padding:0 6px}
+label{display:block;font-size:13px;color:var(--mute);margin-top:10px}
+input,select{width:100%;margin-top:3px;padding:8px 9px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+input[type=range]{padding:0;accent-color:var(--acc)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{margin-top:12px;padding:9px 11px;background:var(--accbg);border-radius:6px;font-size:14px}
+button{font:inherit;cursor:pointer;border-radius:6px}
+.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:7px 12px}
+.ghost:hover{border-color:var(--acc)}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+[role=tablist]{display:flex;gap:6px}
+[role=tab]{background:transparent;color:var(--mute);border:1px solid transparent;padding:7px 14px;font-weight:600}
+[role=tab][aria-selected=true]{background:var(--ink);color:var(--card)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px clamp(16px,4vw,44px)}
+#doc{font-family:Georgia,"Times New Roman",serif;line-height:1.65;max-width:70ch}
+#doc h2{font-size:28px;margin:0;font-weight:700}
+#doc h3{font-size:19px;margin:28px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--acc)}
+#doc h4{font-size:15px;margin:14px 0 2px;font-style:italic}
+#doc p{margin:6px 0}.sub{color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+dl{margin:6px 0}dt{font-weight:700;margin-top:8px}dd{margin:0}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+.sign{display:flex;gap:30px;margin-top:36px;font-size:13px}.sign div{flex:1;border-top:1px solid var(--ink);padding-top:4px}
+.foot{margin-top:22px;font-size:12px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:24px;align-items:center}
+@media(max-width:640px){.top{grid-template-columns:1fr}}
+.donut{width:100%;max-width:240px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mute)}
+.flag{margin:16px 0;padding:11px 14px;border-left:4px solid var(--c);background:var(--bg);border-radius:0 6px 6px 0}
+.ok{--c:var(--ok)}.mid{--c:var(--mid)}.bad{--c:var(--bad)}
+.panel h3{margin:20px 0 6px;font-size:17px}.panel ul{margin:4px 0;padding-left:20px}
+.wide{overflow-x:auto}
+@media print{header,.form,.bar{display:none}.wrap{display:block;padding:0}#ips{display:block!important;border:0}#saa{display:none!important}}
+</style></head><body>
+<header><div><h1>IPS Generator</h1><p>Build a CFA-style Investment Policy Statement and strategic asset allocation from client inputs.</p></div>
+<button id="sample" class="ghost">Load sample client</button></header>
+<main class="wrap">
+<section class="form">
+<fieldset><legend>Client</legend>
+<label>Client name<input id="name"></label>
+<div class="row"><label>Age<input id="age" type="number" min="18" max="100"></label><label>Portfolio ($)<input id="pv" type="number" min="0" step="10000"></label></div>
+<div class="row"><label>Annual spending ($)<input id="sp" type="number" min="0" step="1000"></label><label>Inflation (%)<input id="inf" type="number" step="0.1"></label></div>
+</fieldset>
+<fieldset><legend>Risk tolerance</legend>
+<label>Ability to take risk: <b id="aL"></b><input id="ab" type="range" min="1" max="5"></label>
+<label>Ability rationale<input id="abr" placeholder="Stable income, large surplus assets"></label>
+<label>Willingness to take risk: <b id="wL"></b><input id="wi" type="range" min="1" max="5"></label>
+<label>Willingness rationale<input id="wir" placeholder="Uneasy with losses above 15%"></label>
+<div id="rt" class="pill"></div>
+</fieldset>
+<fieldset><legend>Constraints (TTLLU)</legend>
+<div class="row"><label>Time horizon (years)<input id="h" type="number" min="1" max="60"></label><label>Tax rate (%)<input id="tx" type="number" min="0" max="60"></label></div>
+<label>Account type<select id="ac"><option>Taxable</option><option>Tax-deferred</option><option>Tax-exempt</option><option>Mixed</option></select></label>
+<label>Liquidity need, next 12 months ($)<input id="lq" type="number" min="0" step="1000"></label>
+<label>Legal and regulatory<input id="lg" placeholder="Prudent investor rule, no leverage"></label>
+<label>Unique circumstances<input id="un" placeholder="Exclude tobacco, concentrated stock"></label>
+</fieldset>
+</section>
+<section>
+<div class="bar"><div role="tablist"><button role="tab" data-t="ips" aria-selected="true">IPS document</button><button role="tab" data-t="saa" aria-selected="false">Asset allocation</button></div>
+<div><button id="cp" class="ghost">Copy text</button> <button id="pr" class="ghost">Print</button></div></div>
+<div id="ips" class="panel"><article id="doc"></article></div>
+<div id="saa" class="panel" hidden></div>
+</section></main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n),f1=n=>n.toFixed(1);
+const CL=['Cash and equivalents','Core bonds','Real assets','Domestic equity','International developed equity','Emerging market equity'];
+const COL=['#7b8da0','#2f6fa3','#c08a2e','#0b8a73','#7a56a8','#c4553a'];
+const ER=[3,4.6,6,7,7.4,8.8],SD=[1,5.5,12,16,17.5,23];
+const COR=[[1,0,0,0,0,0],[0,1,.2,.1,.15,.1],[0,.2,1,.6,.6,.55],[0,.1,.6,1,.85,.75],[0,.15,.6,.85,1,.85],[0,.1,.55,.75,.85,1]];
+const BASE={1:[10,60,10,12,6,2],2:[7,45,10,23,11,4],3:[4,32,10,30,17,7],4:[3,18,10,38,22,9],5:[2,8,10,42,26,12]};
+const LAB=['','Low','Below average','Average','Above average','High'];
+const PRO=['','Conservative','Moderately conservative','Moderate','Moderately aggressive','Aggressive'];
+function read(){const n=i=>+$(i).value||0,t=i=>$(i).value.trim();return{name:t('name')||'the client',age:n('age'),pv:n('pv'),sp:n('sp'),inf:n('inf'),ab:n('ab'),wi:n('wi'),abr:t('abr'),wir:t('wir'),h:n('h'),tx:n('tx'),ac:$('ac').value,lq:n('lq'),lg:t('lg'),un:t('un')}}
+function build(v){
+ const s=Math.min(v.ab,v.wi),w=BASE[s].slice(),E=[3,4,5],eq=()=>E.reduce((a,i)=>a+w[i],0);
+ const notes=[`Starting point: the ${PRO[s].toLowerCase()} model portfolio (risk score ${s} of 5).`];
+ if(v.h<5){E.forEach(i=>{const d=w[i]*.4;w[i]-=d;w[1]+=d});notes.push('Horizon under 5 years: 40% of equity moved to bonds.')}
+ else if(v.h<10){E.forEach(i=>{const d=w[i]*.2;w[i]-=d;w[1]+=d});notes.push('Horizon under 10 years: equity trimmed by 20% in favour of bonds.')}
+ else if(v.h>=25&&w[1]>=15){const t=eq();E.forEach(i=>w[i]+=5*w[i]/t);w[1]-=5;notes.push('Horizon of 25 years or more: 5 points moved from bonds to equities.')}
+ const lp=v.pv>0?Math.min(50,v.lq/v.pv*100):0;
+ if(lp>w[0]){let need=lp-w[0];const fb=Math.min(need,w[1]);w[1]-=fb;need-=fb;if(need>0){const t=eq();E.forEach(i=>w[i]=Math.max(0,w[i]-need*w[i]/t))}w[0]=lp;notes.push(`Liquidity need of ${f1(lp)}% of assets lifts cash to cover the next 12 months of withdrawals.`)}
+ if(v.tx>=30&&(v.ac==='Taxable'||v.ac==='Mixed'))notes.push(`Marginal tax rate of ${v.tx}%: use tax-exempt municipal bonds in taxable accounts and place real assets in tax-deferred accounts.`);
+ if(/esg|exclu|screen|sri|ethic|tobacco|coal/i.test(v.un))notes.push('Exclusion screens can add tracking error; implement them through screened index funds.');
+ const t=w.reduce((a,b)=>a+b,0),raw=w.map(x=>x/t*100),fl=raw.map(Math.floor),r=100-fl.reduce((a,b)=>a+b,0);
+ raw.map((x,i)=>[x-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,r).forEach(([,i])=>fl[i]++);
+ const mu=fl.reduce((a,x,i)=>a+x/100*ER[i],0);let va=0;
+ fl.forEach((x,i)=>fl.forEach((y,j)=>va+=x/100*y/100*SD[i]*SD[j]*COR[i][j]));
+ return{s,w:fl,mu,sd:Math.sqrt(va),notes,lp,rng:fl.map(x=>{const d=Math.max(2,Math.round(x*.2));return[Math.max(0,x-d),Math.min(100,x+d)]})}
+}
+function donut(a){let c=0;const e=a.w[3]+a.w[4]+a.w[5];
+ return`<svg viewBox="0 0 42 42" class="donut" role="img" aria-label="Allocation chart"><circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--line)" stroke-width="6"/>${a.w.map((x,i)=>{const o=25-c;c+=x;return x?`<circle cx="21" cy="21" r="15.915" fill="none" stroke="${COL[i]}" stroke-width="6" stroke-dasharray="${x} ${100-x}" stroke-dashoffset="${o}"/>`:''}).join('')}<text x="21" y="21.5" text-anchor="middle" font-size="6" font-weight="700" fill="var(--ink)">${e}%</text><text x="21" y="26.5" text-anchor="middle" font-size="3" fill="var(--mute)">equity</text></svg>`}
+const sw=i=>`<span class="sw" style="background:${COL[i]}"></span>`;
+function render(){
+ const v=read(),a=build(v),N=esc(v.name),sr=v.pv>0?v.sp/v.pv*100:0,req=sr+v.inf,gap=a.mu-req;
+ const bind=v.ab<v.wi?'Ability':v.wi<v.ab?'Willingness':'';
+ $('aL').textContent=`${v.ab} (${LAB[v.ab]})`;$('wL').textContent=`${v.wi} (${LAB[v.wi]})`;
+ $('rt').innerHTML=`Overall tolerance: <b>${PRO[a.s]}</b>${bind?`<br>${bind} is the binding constraint.`:'<br>Ability and willingness are aligned.'}`;
+ const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ const tbl=a.w.map((x,i)=>`<tr><td>${sw(i)}${CL[i]}</td><td class="n">${x}%</td><td class="n">${a.rng[i][0]}% to ${a.rng[i][1]}%</td><td class="n">${f1(ER[i])}%</td></tr>`).join('');
+ $('doc').innerHTML=`<h2>Investment Policy Statement</h2><p class="sub">Prepared for <b>${N}</b>, ${date}</p>
+<h3>1. Purpose and client background</h3><p>This statement sets out the objectives, constraints and strategic asset allocation that govern the management of ${N}’s portfolio. ${N}${v.age?`, age ${v.age},`:''} holds investable assets of ${usd(v.pv)} and expects to withdraw ${usd(v.sp)} a year, or ${f1(sr)}% of assets.</p>
+<h3>2. Investment objectives</h3><h4>Return objective</h4>
+<p>The required return is <b>${f1(req)}%</b> a year: the spending rate of ${f1(sr)}% plus assumed inflation of ${f1(v.inf)}%, which sustains spending in real terms. The strategic allocation below has an expected return of ${f1(a.mu)}%.</p>
+<h4>Risk objective</h4>
+<table><tr><th></th><th class="n">Score</th><th>Assessment</th><th>Rationale</th></tr>
+<tr><td>Ability</td><td class="n">${v.ab}/5</td><td>${LAB[v.ab]}</td><td>${esc(v.abr)||'Not stated'}</td></tr>
+<tr><td>Willingness</td><td class="n">${v.wi}/5</td><td>${LAB[v.wi]}</td><td>${esc(v.wir)||'Not stated'}</td></tr></table>
+<p>Overall risk tolerance is <b>${PRO[a.s].toLowerCase()}</b>. ${bind?`${bind} is lower, so it sets the risk profile: where ability and willingness conflict, the more cautious of the two governs.`:'Ability and willingness agree, so no conflict needs resolving.'} The target portfolio has an expected volatility of ${f1(a.sd)}%.</p>
+<h3>3. Investment constraints</h3><dl>
+<dt>Time horizon</dt><dd>${v.h} years${v.h<10?', a short horizon that limits equity exposure':v.h>=25?', a long horizon that supports growth assets':''}.</dd>
+<dt>Taxes</dt><dd>Marginal rate of ${v.tx}%; account type: ${v.ac.toLowerCase()}.</dd>
+<dt>Liquidity</dt><dd>${usd(v.lq)} (${f1(v.pv>0?v.lq/v.pv*100:0)}% of assets) is needed within 12 months and is held in cash and equivalents.</dd>
+<dt>Legal and regulatory</dt><dd>${esc(v.lg)||'None specified.'}</dd>
+<dt>Unique circumstances</dt><dd>${esc(v.un)||'None specified.'}</dd></dl>
+<h3>4. Strategic asset allocation</h3>
+<table><tr><th>Asset class</th><th class="n">Target</th><th class="n">Range</th><th class="n">Expected return</th></tr>${tbl}</table>
+<h3>5. Governance and review</h3>
+<p>The portfolio is rebalanced to target whenever an asset class moves outside its range, and is reviewed at least once a year. The policy benchmark is a composite of asset-class indices weighted at the target allocation. This statement is revisited after any material change in return needs, risk tolerance, or the constraints above.</p>
+<div class="sign"><div>Client signature and date</div><div>Adviser signature and date</div></div>
+<p class="foot">Prototype for education. Capital market assumptions are illustrative and are not investment advice.</p>`;
+ const f=gap>=0?['ok','Achievable',`Expected return of ${f1(a.mu)}% exceeds the ${f1(req)}% required return by ${f1(gap)} points.`]:gap>-1?['mid','Marginal',`Expected return of ${f1(a.mu)}% falls ${f1(-gap)} points short of the ${f1(req)}% required return.`]:['bad','Shortfall',`Expected return of ${f1(a.mu)}% falls ${f1(-gap)} points short of the ${f1(req)}% required return. Options: lower spending, extend the horizon, or add risk only if both ability and willingness support it.`];
+ $('saa').innerHTML=`<div class="top">${donut(a)}<div class="stats"><div class="stat"><b>${f1(a.mu)}%</b><span>Expected return</span></div><div class="stat"><b>${f1(a.sd)}%</b><span>Volatility</span></div><div class="stat"><b>${f1(req)}%</b><span>Required return</span></div><div class="stat"><b>${f1(a.mu-1.645*a.sd)}%</b><span>5% worst-case year</span></div></div></div>
+<div class="flag ${f[0]}"><b>${f[1]}.</b> ${f[2]}</div>
+<div class="wide"><table><tr><th>Asset class</th><th class="n">Target</th><th class="n">Range</th><th class="n">Return</th><th class="n">Volatility</th></tr>${a.w.map((x,i)=>`<tr><td>${sw(i)}${CL[i]}</td><td class="n">${x}%</td><td class="n">${a.rng[i][0]}% to ${a.rng[i][1]}%</td><td class="n">${f1(ER[i])}%</td><td class="n">${f1(SD[i])}%</td></tr>`).join('')}</table></div>
+<h3>How the allocation was set</h3><ul>${a.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`;
+}
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));['ips','saa'].forEach(i=>$(i).hidden=i!==b.dataset.t)});
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));
+function sample(){const d={name:'Alex Morgan',age:55,pv:1500000,sp:60000,inf:2.5,ab:4,wi:3,abr:'Stable salary, assets well above needs',wir:'Uneasy with drops above 15%',h:30,tx:32,ac:'Mixed',lq:75000,lg:'Prudent investor rule, no leverage or short sales',un:'Exclude tobacco and thermal-coal issuers'};for(const k in d)$(k).value=d[k];render()}
+$('sample').onclick=sample;
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('doc').innerText);$('cp').textContent='Copied'}catch(e){$('cp').textContent='Copy blocked, use Print'}setTimeout(()=>$('cp').textContent='Copy text',2200)};
+$('pr').onclick=()=>{try{window.print()}catch(e){}};
+sample();
+</script></body></html>
